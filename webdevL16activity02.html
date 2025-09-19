@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animated Progress Bar with Start Button</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .progress {
+      height: 30px;
+      border-radius: 20px;
+      background-color: #e9ecef;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 0%;
+      transition: width 0.1s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container mt-5">
+  <h3 class="mb-4">Download Progress</h3>
+
+  <!-- Progress Bar -->
+  <div class="progress mb-3">
+    <div class="progress-bar bg-success progress-bar-striped" 
+         role="progressbar" 
+         aria-valuemin="0" 
+         aria-valuemax="100">
+      0%
+    </div>
+  </div>
+
+  <!-- Start Button -->
+  <button class="btn btn-primary" onclick="startProgress()">Start</button>
+</div>
+
+<!-- JavaScript to control progress -->
+<script>
+  function startProgress() {
+    const progressBar = document.querySelector('.progress-bar');
+    let width = 0;
+
+    // Reset progress if already full
+    progressBar.style.width = '0%';
+    progressBar.innerText = '0%';
+
+    const interval = setInterval(() => {
+      if (width >= 100) {
+        clearInterval(interval);
+      } else {
+        width++;
+        progressBar.style.width = width + '%';
+        progressBar.innerText = width + '%';
+      }
+    }, 50); // speed: 50ms per percent (total ~5 seconds)
+  }
+</script>
+
+<!-- Bootstrap JS (optional for other features) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
